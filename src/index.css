@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/* Resume-first base styles (screen + print). */
+html,
+body {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  color: #e5e7eb;
+  background: #050612;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Small, tasteful motion; hidden in print. */
+@keyframes blobFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translate3d(-30%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(30%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.resume-blob-1 {
+  animation: blobFloat 10s ease-in-out infinite;
+}
+
+.resume-blob-2 {
+  animation: blobFloat 12s ease-in-out infinite reverse;
+}
+
+/* Screen: hide printable resume. Print: show it in @media print. */
+.print-only {
+  display: none;
+}
+
+/* Remove decorations during print/PDF export. */
+@media print {
+  body {
+    background: #ffffff;
+    color: #111827;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /* Ensure the printed resume has consistent shadows/contrast. */
+  .resume-card {
+    box-shadow: none !important;
+  }
+}
